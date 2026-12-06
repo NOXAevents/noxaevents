@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Production build output (built in CI)
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Operating system files
+.DS_Store
+Thumbs.db

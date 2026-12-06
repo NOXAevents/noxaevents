@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# NOXA Events — web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web značky NOXA Events. React 19 + Vite + TypeScript + Tailwind CSS, dvojjazyčný (SK/EN), pripravený pre GitHub Pages.
 
-Currently, two official plugins are available:
+## Štruktúra stránok
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Stránka | SK URL | EN URL |
+|---|---|---|
+| Domov | `/sk` | `/en` |
+| Služby (pripravuje sa) | `/sk/sluzby` | `/en/services` |
+| Galéria | `/sk/galeria` | `/en/gallery` |
+| O nás | `/sk/o-nas` | `/en/about` |
+| Kontakt | `/sk/kontakt` | `/en/contact` |
 
-## React Compiler
+Koreň `/` presmeruje na `/sk`. Neexistujúce stránky zobrazia 404.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Kde sa čo upravuje
 
-## Expanding the ESLint configuration
+- **Texty (SK aj EN):** `src/i18n.tsx` — všetky texty aj URL slugy sú na jednom mieste
+- **Budúce typy eventov:** pridaj slug do `PAGES` v `src/i18n.tsx` a komponent do `src/components/Layout.tsx` (`PageBySlug`)
+- **Fotky:** `public/photos/` + zoznam v `src/pages/GalleryPage.tsx`
+- **Logá:** `public/logo-large.png`, `public/logo-mark.png`
+- **Farby a štýly:** `src/index.css`
+- **Kontaktný e-mail:** `src/i18n.tsx` → `contact.emailPlaceholder` (zatiaľ zástupná hodnota)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Spustenie lokálne
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build a test
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build      # produkčný build do dist/ (pre náhľad)
+npm run preview    # lokálny náhľad buildu
 ```
+
+## Nasadenie na GitHub Pages
+
+1. Nahraj projekt do repozitára `NOXAevents/noxaevents` (vetva `main`).
+2. V repozitári: **Settings → Pages → Source: GitHub Actions**.
+3. Workflow `.github/workflows/deploy.yml` sa spustí automaticky po každom pushi do `main`.
+   Build používa príznak `--base=/noxaevents/`, takže všetky cesty sedia.
+4. Web bude na `https://noxaevents.github.io/noxaevents/`.
+
+Priame otvorenie podstránok rieši `public/404.html` (presmeruje na aplikáciu) + skript v `index.html`, ktorý obnoví pôvodnú URL.
+
+## Čo treba doplniť pred spustením
+
+- Skutočný kontaktný e-mail (príp. telefón, sociálne siete)
+- Potvrdenie / doplnenie textu O nás (zatiaľ označený ako pracovný návrh)
+- Definícia služieb — potom sa doplnia podstránky jednotlivých typov eventov

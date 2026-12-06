@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useRef, type ReactNode } from 'react';
 
 export function Reveal({
@@ -14,6 +14,8 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-12% 0px' });
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       ref={ref}
@@ -39,6 +41,8 @@ export function WordReveal({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10% 0px' });
+  const reduce = useReducedMotion();
+  if (reduce) return <span className={className}>{text}</span>;
   const words = text.split(' ');
   return (
     <span ref={ref} className={className} aria-label={text}>

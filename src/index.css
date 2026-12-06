@@ -28,6 +28,24 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Respect the system reduced-motion preference (animations are also
+   disabled in JS via framer-motion's useReducedMotion). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bubble,
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Visible keyboard focus, restyled for the navy/pink palette. */
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
 body {
   background: var(--navy);
   color: var(--cream);
@@ -123,6 +141,11 @@ body {
 
 input, textarea {
   outline: none;
+}
+
+/* hide the native disclosure triangle — we render our own plus icon */
+summary::-webkit-details-marker {
+  display: none;
 }
 
 /* photo treatment */
