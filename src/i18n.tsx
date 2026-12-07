@@ -245,7 +245,7 @@ const sk = {
     title: 'NOXA Events',
     p1: 'NOXA Events je školská cvičná firma zameraná na sprostredkovanie firemných podujatí. Vznikla v rámci výučby, kde si jej členovia osvojujú prax podnikania — od prvého kontaktu so zákazníkom po dohodnutie spolupráce.',
     p2: 'Našou úlohou je spájať firmy so zážitkami. Podujatia neorganizujeme vlastnými silami — na základe vašej predstavy vyhľadáme vhodné možnosti a sprostredkujeme vám overených partnerov, ktorí sa o realizáciu postarajú.',
-    p3: 'Dôležitá je pre nás pravdivosť: žiadne vymyslené referencie, štatistiky ani sľuby, ktoré by sme nemohli splniť. Čo sľúbime, to splníme — alebo vám poviete pravdu vopred.',
+    p3: 'Dôležitá je pre nás pravdivosť: žiadne vymyslené referencie, štatistiky ani sľuby, ktoré by sme nemohli splniť. Čo sľúbime, to splníme — alebo vám povieme pravdu vopred.',
   },
   contact: {
     kicker: 'Kontakt',
